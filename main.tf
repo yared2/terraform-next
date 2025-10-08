@@ -3,7 +3,7 @@ terraform {
     organization = "myorg-yared"
 
     workspaces {
-      name = "next-prod"
+      name = "next-dev"
     }
   }
 
@@ -21,7 +21,13 @@ provider "aws" {
 
 resource "aws_s3_bucket" "demo" {
   bucket = "next-demo-bucket-${random_id.suffix.hex}"
+
+  tags = {
+    Environment = "dev"
+    Project     = "terraform-next"
+  }
 }
+
 
 resource "random_id" "suffix" {
   byte_length = 2
